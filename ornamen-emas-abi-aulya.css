@@ -5,7 +5,7 @@
 .cover-gate::before{--branch-width:185px;opacity:.76;animation:none!important}
 .cover-gate::after{--branch-width:180px;opacity:.74;animation:none!important}
 .desktop-stage::before,.desktop-stage::after{animation:none!important}
-.page-gold{width:230px;height:230px;right:-113px;top:-82px;z-index:-1;opacity:.3}
+.page-gold{width:230px;height:230px;left:-113px;right:auto;top:-82px;z-index:-1;opacity:.3}
 #tanggal>.page-gold,#tanda-kasih>.page-gold,#rsvp>.page-gold,#galeri>.page-gold{left:-112px;right:auto;top:-85px}
 .inv-section:not(.section-hero)::before,.inv-section:not(.section-hero)::after{--branch-width:110px;--section-branch-opacity:.52;animation:none!important}
 .inv-section:not(.section-hero)::before{right:-20px;top:16px}
@@ -36,3 +36,5 @@
 .section-header{padding-top:20px}.page-gold{top:-155px}#tanggal>.page-gold,#tanda-kasih>.page-gold,#rsvp>.page-gold,#galeri>.page-gold{top:-155px}.closing-gold{top:-184px;left:-160px}#penutup>.page-gold{right:-200px;bottom:-220px}
 
 .hero-arch-card{overflow:visible}.hero-arch-card::after{clip-path:inset(0 0 102px 80px)}
+
+.hope-card>.prayer-gold{left:-122px;right:auto}#penutup>.page-gold{left:auto}
