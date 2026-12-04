@@ -356,14 +356,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: rgba(36, 41, 25, 0.68);
   border: 1px solid rgba(217, 199, 156, 0.32);
   border-radius: 14px;
-  padding: 14px 20px;
+  padding: 14px 8px;
   width: 100%;
   margin-bottom: 20px;
   backdrop-filter: blur(6px);
 }
 .cover-guest-box .eyebrow { color: var(--gold); margin-bottom: 4px; }
 .cover-guest-name { font: 600 24px/1.15 var(--serif); color: var(--cream); word-break: break-word; }
-.cover-guest-note { font-size: 11px; color: rgba(249, 245, 234, 0.72); margin-top: 4px; }
+.cover-guest-note { font-size: clamp(8px, 2.65vw, 10px); white-space: nowrap; color: rgba(249, 245, 234, 0.72); margin-top: 4px; }
 
 .btn-open-olive {
   display: inline-flex;
@@ -625,7 +625,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .couple-script-name { font: 400 50px/1.05 var(--name-script); color: var(--deep); margin: 4px 0 2px; }
 .couple-full-name { font: 600 18px/1.25 var(--serif); color: var(--olive); }
 .couple-parents-label { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-.couple-parents { font-size: 13.5px; font-weight: 500; color: var(--ink); max-width: 280px; margin: 2px auto 12px; }
+.couple-parents { font-size: 13.5px; font-weight: 500; color: var(--ink); max-width: 280px; margin: 2px auto 12px; white-space: pre-line; }
 
 .couple-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 18px auto; max-width: 240px; }
 .couple-divider .line { flex: 1; height: 1px; background: var(--line); }
@@ -672,18 +672,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .event-badge {
   display: inline-block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  white-space: pre-line;
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
   color: var(--gold-deep);
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 .event-card.featured .event-badge { border-color: rgba(217, 199, 156, 0.55); color: var(--gold); }
-.event-title { font: 600 32px/1.05 var(--serif); margin-bottom: 10px; }
 .event-date { font-weight: 600; font-size: 15px; }
 .event-time { font-size: 14px; opacity: 0.9; margin-bottom: 12px; }
 .event-sessions {
@@ -901,7 +902,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: rgba(28, 33, 19, 0.56);
 }
 .closing-text { font-size: 14px; color: rgba(249, 245, 234, 0.9); max-width: 320px; margin: 14px auto 0; }
-.closing-salam { font: 500 15px/1.4 var(--serif); font-style: italic; color: var(--gold); margin-top: 14px; }
+.closing-salam, .couple-greeting { font: 500 15px/1.4 var(--serif); font-style: italic; color: var(--gold); margin-top: 14px; }
+.couple-greeting { color: var(--deep); max-width: 320px; margin: 0 auto; text-wrap: balance; }
 .closing-rings {
   display: inline-flex;
   align-items: center;
@@ -1255,6 +1257,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 #tanggal .adat-ornament { height: 74px; }
 #galeri .adat-ornament { height: 48px; animation-delay: -1.4s; }
 .inv-section.in-view .section-header.in-view .adat-ornament { animation-play-state: running; }
+.hope-card .hope-ornament { width: 136px; height: 80px; margin: 0 auto 18px; filter: brightness(1.5); }
+.hope-card.in-view .hope-ornament { animation-play-state: running; }
 
 @keyframes adat-drift {
   0%, 100% { transform: translateY(1px) rotate(-1.5deg); }

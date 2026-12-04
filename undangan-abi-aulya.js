@@ -132,8 +132,7 @@
       card.setAttribute("data-anim", ev.featured ? "zoom" : idx % 2 === 1 ? "left" : "right");
       card.style.setProperty("--d", `${80 + idx * 90}ms`);
       card.innerHTML = `
-        <span class="event-badge">${ev.badge}</span>
-        <h3 class="event-title">${ev.title}</h3>
+        <h3 class="event-badge">${ev.title}</h3>
         <p class="event-date">${formatDateFull(ev.start)}</p>
         <div class="event-time"></div>
         <p class="event-venue">${ev.venue}</p>

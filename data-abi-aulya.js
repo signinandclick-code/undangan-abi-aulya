@@ -17,9 +17,9 @@ window.undanganAbiAulya = {
   groom: {
     shortName: "Abi",
     initial: "A",
-    fullName: "Abimanyu Mahardika, S.T.",
-    roleLabel: "Putra pertama dari",
-    parents: "Bapak Sulis Suwarno (RH) & Ibu Surahayu Arbiyah",
+    fullName: "Abimanyu Mahardhika, ST",
+    roleLabel: "Putra dari...",
+    parents: "Bapak Sulis Suwarno (RH)\n&\nIbu Surahayu Arbiyah",
     photo: "assets/groom-dummy.webp",
     family: [
       "Orang Tua: Bapak Sulis Suwarno (RH) & Ibu Surahayu Arbiyah"
@@ -30,9 +30,9 @@ window.undanganAbiAulya = {
   bride: {
     shortName: "Aulya",
     initial: "A",
-    fullName: "Aulya Syafina Palwa, S.pd.",
-    roleLabel: "Putri kedua dari",
-    parents: "Bapak Musbi Rohali (RH) & Ibu Nursiah",
+    fullName: "Aulya Syafina Palwa",
+    roleLabel: "Putri dari..",
+    parents: "Bapak Musbi Rohali (RH)\n&\nIbu Nursiah",
     photo: "assets/bride-dummy.webp",
     family: [
       "Orang Tua: Bapak Musbi Rohali (RH) & Ibu Nursiah",
@@ -44,7 +44,6 @@ window.undanganAbiAulya = {
     {
       key: "panggih",
       featured: false,
-      badge: "Sakral",
       title: "Prosesi Panggih",
       start: "2026-12-27T10:00:00+07:00",
       timeLabel: "10.00 – 11.00 WIB",
@@ -55,8 +54,7 @@ window.undanganAbiAulya = {
     {
       key: "ngunduh",
       featured: true,
-      badge: "Acara Utama",
-      title: "Ngunduh Mantu",
+      title: "Resepsi\nNgunduh Mantu",
       start: "2026-12-27T11:00:00+07:00",
       sessions: [
         { label: "Sesi 1", timeLabel: "11.00 – 14.00 WIB" },
@@ -72,12 +70,12 @@ window.undanganAbiAulya = {
   bni: {
     bank: "Bank BNI",
     number: "867 818 555",
-    name: "a.n. Abimanyu Mahardika"
+    name: "a.n. Abimanyu Mahardhika"
   },
   dana: {
     provider: "DANA",
     number: "0813 1221 8967",
-    name: "a.n. Abimanyu Mahardika"
+    name: "a.n. Abimanyu Mahardhika"
   },
   gift: {
     name: "Abi & Aulya",
