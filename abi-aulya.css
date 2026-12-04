@@ -1138,7 +1138,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cover-guest-box { margin-bottom: 16px; }
 
 .section-hero {
-  min-height: min(85dvh, 720px);
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -1146,14 +1146,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   padding: 20px 20px 24px;
   isolation: isolate;
   overflow: clip;
-}
-.hero-scenery { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.section-hero {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity var(--gate-duration) var(--reveal-ease), transform var(--gate-duration) var(--reveal-ease);
 }
 .invitation-scroll.unlocked .section-hero { opacity: 1; transform: none; }
+.hero-scenery { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .hero-scenery img {
   width: 100%;
   height: 100%;
@@ -1216,6 +1214,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .inv-section.in-view:not(.section-hero)::before, .inv-section.in-view:not(.section-hero)::after {
   opacity: var(--section-branch-opacity, 0.67);
   animation-play-state: running;
+}
+.section-prayer:not(:has(.prayer-card.in-view))::before,
+.section-prayer:not(:has(.prayer-card.in-view))::after {
+  opacity: 0;
+  animation-play-state: paused;
 }
 .section-date, .section-couple, .section-events, .section-gift, .section-family, .section-gallery, .section-rsvp, .section-wishes {
   --kawung: radial-gradient(ellipse 15px 7px at 50% 0%, transparent 80%, rgba(141, 115, 60, 0.1) 84%, transparent 96%),

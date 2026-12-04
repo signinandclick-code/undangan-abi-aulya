@@ -429,11 +429,13 @@
         targets.forEach((el) => el.classList.add("in-view"));
         return;
       }
+      const prayerThreshold = 0.12;
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
+        entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
           if (target.matches(".inv-section")) {
             target.classList.toggle("in-view", isIntersecting);
           } else if (isIntersecting) {
+            if (target.matches(".prayer-card") && intersectionRatio < prayerThreshold) return;
             observer.unobserve(target);
             const image = target.querySelector("img");
             if (image && !image.complete) {
@@ -443,7 +445,7 @@
             }
           }
         });
-      }, { root: scroller, threshold: 0 });
+      }, { root: scroller, threshold: [0, prayerThreshold] });
       targets.forEach((el) => observer.observe(el));
     }
 
