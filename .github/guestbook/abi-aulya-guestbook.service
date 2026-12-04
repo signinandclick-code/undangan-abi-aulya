@@ -1,0 +1,16 @@
+[Unit]
+Description=Buku ucapan pernikahan Abi dan Aulya
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/lib/abi-aulya-guestbook/server.py
+Restart=on-failure
+DynamicUser=yes
+StateDirectory=abi-aulya-guestbook
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

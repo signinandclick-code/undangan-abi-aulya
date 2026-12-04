@@ -22,7 +22,7 @@ Edit satu bagian dulu supaya mudah mengecek hasilnya.
   serta Doa & Harapan dalam bahasa Inggris di kotak di bawahnya.
 - Judul, pengantar, dan tombol tiap bagian. Cari Menuju Hari Bahagia,
   Kedua Mempelai, Rangkaian Acara, Tanda Kasih, Keluarga Kami,
-  Konfirmasi Kehadiran, atau Galeri Kami.
+  Konfirmasi Kehadiran, Ucapan Tamu, atau Galeri Kami.
 - Label formulir, pilihan kehadiran, dan tulisan di dalam kotak. Cari
   id="rsvp-form". Tulisan di dalam kotak ada di atribut placeholder.
   Pilihan Sesi 1, Sesi 2, dan Prosesi Panggih ada di id="rsvp-event".
@@ -95,6 +95,12 @@ sempit seperti layar HP.
 
 Formulir membuka pesan WhatsApp ke nomor RSVP. Tamu mengirim pesan itu dari
 WhatsApp setelah memastikan informasi kehadirannya benar.
+
+Ucapan Tamu punya formulir terpisah. Nama dan pesan terlihat oleh semua tamu
+dan diurutkan dari yang paling awal. Situs mengambil kiriman baru setiap
+enam detik. Formulir memakai layanan ucapan di alamat data-endpoint pada
+index.html. Kalau undangan dipindah ke domain lain, izinkan domain baru di
+layanan ucapan sebelum membagikan tautan.
 
 Untuk menayangkan hasil edit, unggah seluruh isi folder hasil ekstrak ke
 hosting undangan. Gunakan tautan hosting itu untuk dibagikan ke tamu.

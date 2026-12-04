@@ -380,16 +380,44 @@
       { id: "tanda-kasih", label: "Tanda Kasih (BNI & DANA)" },
       { id: "keluarga", label: "Detail Keluarga" },
       { id: "rsvp", label: "Konfirmasi Kehadiran" },
+      { id: "ucapan", label: "Ucapan Tamu" },
       { id: "galeri", label: "Galeri" },
       { id: "penutup", label: "Closing" }
     ];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let navigationFrame;
+
+    function scrollToSection(section) {
+      cancelAnimationFrame(navigationFrame);
+      stopAuto();
+      const from = scroller.scrollTop;
+      const to = Math.min(
+        from + section.getBoundingClientRect().top - scroller.getBoundingClientRect().top,
+        scroller.scrollHeight - scroller.clientHeight
+      );
+      if (reducedMotion.matches || Math.abs(to - from) < 2) {
+        scroller.scrollTop = to;
+        return;
+      }
+
+      const duration = Math.min(1900, 1000 + Math.abs(to - from) * 0.22);
+      const startedAt = performance.now();
+      function move(now) {
+        const progress = Math.min(1, (now - startedAt) / duration);
+        const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+        scroller.scrollTop = from + (to - from) * eased;
+        if (progress < 1) navigationFrame = requestAnimationFrame(move);
+      }
+      navigationFrame = requestAnimationFrame(move);
+    }
+
     drawer.innerHTML = "";
     navSections.forEach((sec) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = sec.label;
       btn.addEventListener("click", () => {
-        $(sec.id)?.scrollIntoView({ block: "start" });
+        scrollToSection($(sec.id));
         drawer.classList.remove("open");
       });
       drawer.appendChild(btn);
@@ -401,16 +429,22 @@
         targets.forEach((el) => el.classList.add("in-view"));
         return;
       }
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) entry.target.classList.add("in-view");
-            else entry.target.classList.remove("in-view");
-          });
-        },
-        { root: scroller, threshold: 0.08 }
-      );
-      targets.forEach((el) => io.observe(el));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (target.matches(".inv-section")) {
+            target.classList.toggle("in-view", isIntersecting);
+          } else if (isIntersecting) {
+            observer.unobserve(target);
+            const image = target.querySelector("img");
+            if (image && !image.complete) {
+              image.decode().catch(() => {}).then(() => target.classList.add("in-view"));
+            } else {
+              target.classList.add("in-view");
+            }
+          }
+        });
+      }, { root: scroller, threshold: 0 });
+      targets.forEach((el) => observer.observe(el));
     }
 
     initScrollReveal();
@@ -424,11 +458,12 @@
       gate.inert = true;
       [musicFab, menuFab, autoFab].forEach((b) => b.classList.add("visible"));
       musicFab.disabled = false;
-      $("hero-title").focus({ preventScroll: true });
+      $("opening").focus({ preventScroll: true });
     });
 
     $("btn-back-top").addEventListener("click", () => {
-      scroller.scrollTo({ top: 0, behavior: "instant" });
+      cancelAnimationFrame(navigationFrame);
+      scroller.scrollTop = 0;
       musicPlayer.pause();
       musicPlayer.currentTime = 0;
       if (isAuto) stopAuto();
@@ -459,6 +494,8 @@
 
     let autoRaf = null;
     let isAuto = false;
+    let autoTop;
+    let autoTime;
     function stopAuto() {
       isAuto = false;
       autoFab.classList.remove("active");
@@ -466,9 +503,11 @@
       if (autoRaf) cancelAnimationFrame(autoRaf);
       autoRaf = null;
     }
-    function stepAuto() {
+    function stepAuto(now) {
       if (!isAuto) return;
-      scroller.scrollTop += 0.9;
+      autoTop += Math.min(now - autoTime, 42) * 0.027;
+      scroller.scrollTop = autoTop;
+      autoTime = now;
       if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
         stopAuto();
         return;
@@ -478,14 +517,20 @@
     autoFab.addEventListener("click", () => {
       if (isAuto) stopAuto();
       else {
+        cancelAnimationFrame(navigationFrame);
+        autoTop = scroller.scrollTop;
+        autoTime = performance.now();
         isAuto = true;
         autoFab.classList.add("active");
         autoFab.setAttribute("aria-pressed", "true");
         autoRaf = requestAnimationFrame(stepAuto);
       }
     });
-    ["wheel", "touchstart", "pointerdown"].forEach((evt) => {
-      scroller.addEventListener(evt, () => { if (isAuto) stopAuto(); }, { passive: true });
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((evt) => {
+      scroller.addEventListener(evt, () => {
+        cancelAnimationFrame(navigationFrame);
+        if (isAuto) stopAuto();
+      }, { passive: true });
     });
   }
 

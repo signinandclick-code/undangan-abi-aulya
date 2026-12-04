@@ -40,6 +40,9 @@
   --name-script: Allura, var(--script);
   --body: Jost, system-ui, sans-serif;
   --floral: url("assets/melati-abi-aulya.webp");
+  --reveal-duration: 1.65s;
+  --reveal-ease: cubic-bezier(0.32, 0.05, 0.22, 1);
+  --gate-duration: 1.85s;
   --jasmine: url("assets/Ornamen-Melati-Abi-Aulya.webp");
 }
 
@@ -131,21 +134,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* Scroll-Reveal Choreography */
 [data-anim] {
   opacity: 0;
-  will-change: transform, opacity;
   transition:
-    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+    opacity var(--reveal-duration) var(--reveal-ease) var(--d, 0ms),
+    transform var(--reveal-duration) var(--reveal-ease) var(--d, 0ms),
+    clip-path var(--reveal-duration) var(--reveal-ease) var(--d, 0ms);
 }
-[data-anim="up"] { transform: translate3d(0, 32px, 0); }
+[data-anim="up"] { transform: translate3d(0, 34px, 0); }
 [data-anim="down"] { transform: translate3d(0, -28px, 0); }
-[data-anim="left"] { transform: translate3d(-40px, 0, 0); }
-[data-anim="right"] { transform: translate3d(40px, 0, 0); }
-[data-anim="zoom"] { transform: scale(0.88) translate3d(0, 14px, 0); }
+[data-anim="left"] { transform: translate3d(-34px, 0, 0); }
+[data-anim="right"] { transform: translate3d(34px, 0, 0); }
+[data-anim="zoom"] { transform: scale(0.94) translate3d(0, 24px, 0); }
 [data-anim="unveil"] {
-  transform: translateY(18px);
-  clip-path: inset(12% 0 12% 0 round 18px);
-  transition: opacity 0.7s ease var(--d, 0ms), transform 0.85s ease var(--d, 0ms),
-    clip-path 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  transform: translateY(22px);
+  clip-path: inset(8% 0 round 18px);
 }
 [data-anim].in-view, [data-anim]:focus-within {
   opacity: 1;
@@ -262,7 +263,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   height: 100%;
   overflow-y: hidden;
   overflow-x: hidden;
-  scroll-behavior: smooth;
   position: relative;
   z-index: 10;
 }
@@ -287,7 +287,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   padding: 28px 24px;
   text-align: center;
   overflow: hidden;
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, visibility 0.8s ease;
 }
 
 .cover-gate.opened {
@@ -812,7 +811,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   box-shadow: 0 12px 24px rgba(36, 41, 25, 0.08);
 }
 .field-label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink); }
-.field-label input, .field-label select {
+.field-label input, .field-label select, #wishes-form input, #wishes-form textarea {
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
@@ -831,6 +830,43 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .stepper button { width: 34px; height: 34px; font-size: 16px; font-weight: 600; color: var(--olive); }
 .stepper input { width: 38px; text-align: center; border: 0; font-weight: 600; background: transparent; font-size: 14px; }
 .rsvp-note { font-size: 12px; color: var(--muted); text-align: center; }
+
+.section-wishes { background: var(--linen); }
+.wishes-card {
+  padding: 22px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--cream-soft);
+  box-shadow: 0 12px 24px rgba(36, 41, 25, 0.08);
+  text-align: left;
+}
+#wishes-form { display: grid; gap: 8px; }
+#wishes-form input, #wishes-form textarea { font-size: 16px; }
+#wishes-form textarea { resize: vertical; }
+#wishes-form button { margin-top: 6px; }
+#wishes-form button:disabled { opacity: 0.65; cursor: wait; }
+.wishes-status { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.wishes-status:empty { display: none; }
+.wishes-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
+}
+.wishes-list:empty { display: none; }
+.wishes-list li {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+  overflow-wrap: anywhere;
+}
+.wishes-list strong { display: block; color: var(--olive); }
+.wishes-list p { margin: 4px 0 0; white-space: pre-wrap; }
+#wishes-list-status { margin-top: 12px; }
+#wishes-retry:not([hidden]) { margin-top: 9px; }
 
 /* ==========================================================================
    9. GALERI
@@ -1063,8 +1099,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .cover-gate {
   background: radial-gradient(ellipse at 50% 42%, rgba(48, 55, 31, 0.26), rgba(18, 23, 12, 0.78)),
     var(--floral) center / cover no-repeat;
-  transition: transform 1.12s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.82s 0.12s ease,
-    visibility 0s 1.12s;
+  transition: transform var(--gate-duration) var(--reveal-ease), opacity var(--gate-duration) ease,
+    visibility 0s var(--gate-duration);
 }
 .cover-gate:not(.opened) { transition-delay: 0s; }
 .cover-gate.opened { transform: translateY(-102%) scale(1.045); }
@@ -1112,6 +1148,12 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   overflow: clip;
 }
 .hero-scenery { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.section-hero {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--gate-duration) var(--reveal-ease), transform var(--gate-duration) var(--reveal-ease);
+}
+.invitation-scroll.unlocked .section-hero { opacity: 1; transform: none; }
 .hero-scenery img {
   width: 100%;
   height: 100%;
@@ -1120,7 +1162,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   transform: scale(1.035);
   animation: portrait-drift 16s ease-in-out infinite alternate paused;
 }
-.section-hero.in-view .hero-scenery img { animation-play-state: running; }
+.invitation-scroll.unlocked .section-hero.in-view .hero-scenery img { animation-play-state: running; }
 .hero-scenery::after {
   content: "";
   position: absolute;
@@ -1166,7 +1208,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   --branch-width: min(42%, 187px);
   z-index: -1;
   opacity: 0;
-  transition: opacity 0.92s 0.1s ease;
+  transition: opacity var(--reveal-duration) var(--reveal-ease);
   animation-play-state: paused;
 }
 .inv-section:not(.section-hero)::before { --turn: 14deg; top: -37px; right: -23px; }
@@ -1175,7 +1217,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   opacity: var(--section-branch-opacity, 0.67);
   animation-play-state: running;
 }
-.section-date, .section-couple, .section-events, .section-gift, .section-family, .section-gallery, .section-rsvp {
+.section-date, .section-couple, .section-events, .section-gift, .section-family, .section-gallery, .section-rsvp, .section-wishes {
   --kawung: radial-gradient(ellipse 15px 7px at 50% 0%, transparent 80%, rgba(141, 115, 60, 0.1) 84%, transparent 96%),
     radial-gradient(ellipse 15px 7px at 50% 100%, transparent 80%, rgba(141, 115, 60, 0.1) 84%, transparent 96%),
     radial-gradient(ellipse 7px 15px at 0% 50%, transparent 80%, rgba(141, 115, 60, 0.1) 84%, transparent 96%),
@@ -1195,9 +1237,26 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: radial-gradient(circle, #ad9051 0 3px, transparent 4px) center / 9px 9px no-repeat,
     linear-gradient(90deg, transparent, #bd9d61, transparent) center / 100% 1px no-repeat;
   transform: scaleX(0.24);
-  transition: transform 0.9s 0.15s ease;
+  transition: transform var(--reveal-duration) var(--reveal-ease);
 }
 .section-header.in-view::after { transform: scaleX(1); }
+.adat-ornament {
+  display: block;
+  width: min(44%, 136px);
+  height: 62px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  transform-origin: center 75%;
+  animation: adat-drift 7s ease-in-out infinite paused;
+}
+#tanggal .adat-ornament { height: 74px; }
+#galeri .adat-ornament { height: 48px; animation-delay: -1.4s; }
+.inv-section.in-view .section-header.in-view .adat-ornament { animation-play-state: running; }
+
+@keyframes adat-drift {
+  0%, 100% { transform: translateY(1px) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
+}
 
 .section-prayer .olive-card {
   background: radial-gradient(ellipse at 42% 5%, #4c552e, #232a17 70%);
@@ -1258,5 +1317,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .floating-particles-layer { display: none; }
   .invitation-scroll { scroll-behavior: auto; }
   [data-anim] { opacity: 1; transform: none; clip-path: none; }
+  .section-header::after { transform: none; }
   .cover-gate { transition-delay: 0s, 0s, 0s; }
 }

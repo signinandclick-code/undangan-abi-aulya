@@ -10,9 +10,10 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/allura.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="abi-aulya.css?v=final">
+  <link rel="stylesheet" href="abi-aulya.css?v=adat-ucapan">
   <script src="data-abi-aulya.js?v=final" defer></script>
-  <script src="undangan-abi-aulya.js?v=final" defer></script>
+  <script src="undangan-abi-aulya.js?v=adat-ucapan" defer></script>
+  <script src="ucapan-abi-aulya.js" defer></script>
 </head>
 <body>
 
@@ -89,18 +90,18 @@
     <div id="invitation-scroll" class="invitation-scroll" inert>
 
       <!-- 1B. OPENING HERO STAGE (Sesudah Sampul Dibuka) -->
-      <section id="opening" class="inv-section section-hero">
+      <section id="opening" class="inv-section section-hero" tabindex="-1" aria-labelledby="hero-title">
         <div class="hero-scenery" aria-hidden="true">
-          <img id="hero-photo" src="assets/gallery-1.webp" alt="" decoding="async">
+          <img id="hero-photo" src="assets/gallery-1.webp" alt="" decoding="async" fetchpriority="high">
         </div>
-        <div class="hero-arch-wrap" data-anim="zoom" style="--d:80ms;">
+        <div class="hero-arch-wrap">
           <div class="hero-arch-card">
             <div class="hero-wax-seal loop-breathe" aria-hidden="true">
               <span class="hero-wax-ring loop-rotate-super"></span>
               <span class="hero-wax-text">AA</span>
             </div>
             <p class="eyebrow hero-eyebrow">Walimatul Ursy</p>
-            <h2 id="hero-title" class="hero-names" tabindex="-1">
+            <h2 id="hero-title" class="hero-names">
               <span>Abi</span>
               <span class="amp">&amp;</span>
               <span>Aulya</span>
@@ -111,7 +112,7 @@
           </div>
 
           <!-- Medali Tanggal + Ronce Emas Mengayun -->
-          <div class="hero-medallion-wrap" data-anim="left" style="--d:240ms;">
+          <div class="hero-medallion-wrap">
             <div class="hero-medallion">
               <span class="medallion-day" id="medallion-day">27</span>
               <span class="medallion-month" id="medallion-month">Desember</span>
@@ -164,6 +165,7 @@
            =============================================================== -->
       <section id="tanggal" class="inv-section section-date">
         <div class="section-header" data-anim="up" style="--d:60ms;">
+          <img class="adat-ornament" src="assets/Gunungan-Jawa-Abi-Aulya.svg" alt="" aria-hidden="true">
           <p class="eyebrow">Save The Date</p>
           <h2 class="section-heading">Menuju Hari Bahagia</h2>
           <p class="date-full" data-wedding-date>Minggu, 27 Desember 2026</p>
@@ -240,6 +242,7 @@
            =============================================================== -->
       <section id="acara" class="inv-section section-events">
         <div class="section-header" data-anim="up" style="--d:60ms;">
+          <img class="adat-ornament" src="assets/Siger-Lampung-Abi-Aulya.svg" alt="" aria-hidden="true">
           <p class="eyebrow">Waktu &amp; Tempat</p>
           <h2 class="section-heading">Rangkaian Acara</h2>
           <p class="section-sub">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir pada rangkaian acara berikut.</p>
@@ -371,11 +374,34 @@
         </form>
       </section>
 
+      <section id="ucapan" class="inv-section section-wishes" aria-labelledby="wishes-title">
+        <div class="section-header" data-anim="up" style="--d:60ms;">
+          <h2 id="wishes-title" class="section-heading">Ucapan Tamu</h2>
+        </div>
+
+        <div class="wishes-card" data-anim="up" style="--d:140ms;">
+          <form id="wishes-form" data-endpoint="https://9router.tail15f841.ts.net:8443/ucapan-abi-aulya">
+            <label class="field-label" for="wishes-name">Nama</label>
+            <input id="wishes-name" name="name" type="text" maxlength="80" autocomplete="name" required>
+            <label class="field-label" for="wishes-message">Doa atau ucapan</label>
+            <textarea id="wishes-message" name="message" rows="4" maxlength="500" required></textarea>
+            <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-label="Biarkan kosong"></div>
+            <button type="submit" class="btn-olive-solid full">Kirim Ucapan</button>
+            <p id="wishes-form-status" class="wishes-status" role="status"></p>
+          </form>
+
+          <ol id="wishes-list" class="wishes-list" aria-label="Daftar ucapan"></ol>
+          <p id="wishes-list-status" class="wishes-status" role="status"></p>
+          <button type="button" id="wishes-retry" class="btn-map" hidden>Muat Ulang Ucapan</button>
+        </div>
+      </section>
+
       <!-- ===============================================================
            9. GALERI
            =============================================================== -->
       <section id="galeri" class="inv-section section-gallery">
         <div class="section-header" data-anim="up" style="--d:60ms;">
+          <img class="adat-ornament" src="assets/Tapis-Pucuk-Rebung-Abi-Aulya.svg" alt="" aria-hidden="true">
           <p class="eyebrow">Potret Kenangan</p>
           <h2 class="section-heading">Galeri Kami</h2>
           <p class="section-sub">Ketuk foto untuk memperbesar momen kebersamaan kami.</p>
