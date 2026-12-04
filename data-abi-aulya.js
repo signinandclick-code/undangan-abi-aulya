@@ -18,7 +18,7 @@ window.undanganAbiAulya = {
     shortName: "Abi",
     initial: "A",
     fullName: "Abimanyu Mahardhika, ST",
-    roleLabel: "Putra dari...",
+    roleLabel: "Putra dari",
     parents: "Bapak Sulis Suwarno (RH)\n&\nIbu Surahayu Arbiyah",
     photo: "assets/groom-dummy.webp",
     family: [
@@ -31,7 +31,7 @@ window.undanganAbiAulya = {
     shortName: "Aulya",
     initial: "A",
     fullName: "Aulya Syafina Palwa",
-    roleLabel: "Putri dari..",
+    roleLabel: "Putri dari",
     parents: "Bapak Musbi Rohali (RH)\n&\nIbu Nursiah",
     photo: "assets/bride-dummy.webp",
     family: [
