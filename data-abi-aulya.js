@@ -30,7 +30,7 @@ window.undanganAbiAulya = {
   bride: {
     shortName: "Aulya",
     initial: "A",
-    fullName: "Aulya Syafina Palwa",
+    fullName: "Aulya Syafina Palwa, S.Pd",
     roleLabel: "Putri dari",
     parents: "Bapak Musbi Rohali (RH)\n&\nIbu Nursiah",
     photo: "assets/bride-dummy.webp",
