@@ -105,7 +105,7 @@ window.undanganAbiAulya = {
       caption: "Kenangan Abi & Aulya"
     },
     {
-      src: "assets/gallery-5.webp",
+      src: "assets/Abi-Aulya-Foto-Keluarga-Senada-Galeri.webp",
       caption: "Kenangan Abi & Aulya"
     }
   ]

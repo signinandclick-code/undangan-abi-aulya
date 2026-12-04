@@ -1,0 +1,38 @@
+
+.ornament-gold{position:absolute;pointer-events:none;object-fit:contain;animation:none!important;user-select:none}
+.floating-particles-layer{display:none}
+.cover-gold{width:310px;height:310px;left:-115px;top:-104px;z-index:2;opacity:.7;transform:rotate(14deg)}
+.cover-gate::before{--branch-width:185px;opacity:.76;animation:none!important}
+.cover-gate::after{--branch-width:180px;opacity:.74;animation:none!important}
+.desktop-stage::before,.desktop-stage::after{animation:none!important}
+.page-gold{width:230px;height:230px;right:-113px;top:-82px;z-index:-1;opacity:.3}
+#tanggal>.page-gold,#tanda-kasih>.page-gold,#rsvp>.page-gold,#galeri>.page-gold{left:-112px;right:auto;top:-85px}
+.inv-section:not(.section-hero)::before,.inv-section:not(.section-hero)::after{--branch-width:110px;--section-branch-opacity:.52;animation:none!important}
+.inv-section:not(.section-hero)::before{right:-20px;top:16px}
+.inv-section:not(.section-hero)::after{left:-24px;bottom:3px}
+.prayer-card>.prayer-gold{position:absolute;width:235px;height:235px;right:-122px;top:-116px;opacity:.27;z-index:-1}
+.prayer-card:not(.hope-card)>.prayer-gold{top:auto;bottom:-190px;right:-180px}
+.prayer-sprig{width:min(26%,95px);animation:none!important;opacity:.77}
+.hope-card .hope-ornament{width:68px!important;height:105px!important;margin-bottom:15px;filter:none;animation:none!important}
+.adat-ornament{animation:none!important;filter:none}
+#tanggal .adat-ornament{width:96px;height:96px}
+#acara .adat-ornament{width:70px;height:110px}
+#galeri .adat-ornament{width:86px;height:86px}
+.couple-card{border-radius:155px 155px 17px 17px;padding-top:100px}
+.couple-gold{top:12px;left:50%;transform:translateX(-50%);width:min(92%,300px);height:auto;opacity:.71;z-index:-1}
+.couple-card::before,.couple-card::after{top:48%;--branch-width:105px;animation:none!important;opacity:.88}
+.couple-card::before{right:-42px}
+.couple-card::after{left:-42px}
+.hero-rosette{width:23px;height:23px;object-fit:contain;display:block}
+.hero-arch-card{position:relative;isolation:isolate;overflow:hidden}
+.hero-arch-card::after{content:"";position:absolute;width:170px;height:170px;bottom:-102px;left:-80px;background:url("assets/Mandala-Ukir-Emas-Abi-Aulya.webp") center/contain no-repeat;opacity:.28;z-index:-1;pointer-events:none}
+.hero-wax-ring,.hero-wax-seal,.hero-medallion-wrap .tassel-svg{animation:none!important}
+.closing-card{position:relative;isolation:isolate;overflow:hidden}
+.closing-gold{width:260px;height:260px;top:-134px;left:-108px;opacity:.44;z-index:-1}
+#penutup>.page-gold{right:-116px;top:auto;bottom:-100px;opacity:.6;width:280px;height:280px}
+.closing-rosette{display:block;width:55px;height:55px;object-fit:contain;margin:0 auto 10px}
+.section-closing::before,.section-closing::after{--branch-width:135px}
+
+.section-header{padding-top:20px}.page-gold{top:-155px}#tanggal>.page-gold,#tanda-kasih>.page-gold,#rsvp>.page-gold,#galeri>.page-gold{top:-155px}.closing-gold{top:-184px;left:-160px}#penutup>.page-gold{right:-200px;bottom:-220px}
+
+.hero-arch-card{overflow:visible}.hero-arch-card::after{clip-path:inset(0 0 102px 80px)}
