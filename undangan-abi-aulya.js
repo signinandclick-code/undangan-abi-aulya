@@ -255,10 +255,10 @@
   syncAttendanceUI();
 
   $("qty-minus").addEventListener("click", () => {
-    countInput.value = String(Math.max(1, Number(countInput.value) - 1));
+    countInput.value = String(Math.max(Number(countInput.min), Number(countInput.value) - 1));
   });
   $("qty-plus").addEventListener("click", () => {
-    countInput.value = String(Math.min(10, Number(countInput.value) + 1));
+    countInput.value = String(Math.min(Number(countInput.max), Number(countInput.value) + 1));
   });
 
   $("rsvp-form").addEventListener("submit", (e) => {
@@ -267,7 +267,7 @@
     if (!name) return;
     const attendance = attendanceEl.value;
     const chosenEvents = Array.from(eventBox.querySelectorAll("input:checked")).map((i) => i.value);
-    const count = Number(countInput.value) || 1;
+    const count = Math.max(Number(countInput.min), Math.min(Number(countInput.max), Number(countInput.value) || 1));
     const phone = cfg.rsvpWhatsApp;
     if (!/^\d{8,15}$/.test(phone)) {
       showToast("Nomor WhatsApp konfirmasi belum tersedia.");

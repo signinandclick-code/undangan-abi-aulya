@@ -795,6 +795,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .family-card h3 { font: 600 22px/1.1 var(--serif); color: var(--olive); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .family-card ul { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink); }
+.family-card li { white-space: pre-line; }
 
 /* ==========================================================================
    8. RSVP
@@ -918,7 +919,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .closing-rings .ring-amp { color: var(--gold); font-size: 0.7em; margin: 0 3px; }
 .closing-couple { font: 400 clamp(44px, 13vw, 58px)/1 var(--name-script); color: var(--cream); margin-bottom: 12px; }
 .closing-couple span { font: 400 0.5em/1 var(--serif); font-style: italic; color: var(--gold); }
-.closing-family { margin: 0 auto 18px; font: 500 15px/1.45 var(--serif); color: var(--cream); }
+.closing-family { margin: 0 -8px 18px; font: 500 clamp(10px, 3.2vw, 12.5px)/1.5 var(--serif); color: var(--cream); }
+.closing-family p { white-space: nowrap; }
 .closing-family p + p { margin-top: 4px; }
 .btn-back-top {
   padding: 9px 20px;
