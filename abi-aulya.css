@@ -1162,16 +1162,35 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   object-fit: cover;
   object-position: center 42%;
   transform: scale(1.035);
+  opacity: 0;
+  transition: opacity 2s var(--reveal-ease);
   animation: portrait-drift 16s ease-in-out infinite alternate paused;
 }
 .invitation-scroll.unlocked .section-hero.in-view .hero-scenery img { animation-play-state: running; }
+.invitation-scroll.unlocked .hero-scenery img { opacity: 1; }
 .hero-scenery::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(27, 31, 16, 0.22), transparent 32%, rgba(23, 29, 14, 0.46) 52%, #181e0f 92%);
 }
-.hero-arch-wrap { width: min(100%, 350px); max-width: none; padding: 0; }
+.hero-arch-wrap {
+  width: min(100%, 350px);
+  max-width: none;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(38px);
+  transition: opacity 1.3s var(--reveal-ease), transform 1.3s var(--reveal-ease), visibility 0s 1.3s;
+}
+.hero-arch-wrap.scroll-revealed {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
 .hero-arch-card {
   padding: 33px 12px 19px;
   border: 1px solid rgba(217, 199, 156, 0.74);

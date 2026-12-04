@@ -344,6 +344,9 @@
     const gate = $("cover-gate");
     const openButton = $("btn-open-invitation");
     const scroller = $("invitation-scroll");
+    const heroSection = $("opening");
+    const heroPanel = heroSection.querySelector(".hero-arch-wrap");
+    let lastHeroScroll = 0;
     const particles = $("floating-particles-layer");
     const musicFab = $("music-fab");
     const musicPlayer = $("music-player");
@@ -450,7 +453,20 @@
 
     initScrollReveal();
 
+    scroller.addEventListener("scroll", () => {
+      const top = scroller.scrollTop;
+      const delta = top - lastHeroScroll;
+      if (Math.abs(delta) < 4 && top > 4) return;
+      const visible = top > 8 && top < heroSection.offsetHeight && delta > 0;
+      heroPanel.classList.toggle("scroll-revealed", visible);
+      heroPanel.setAttribute("aria-hidden", String(!visible));
+      lastHeroScroll = top;
+    }, { passive: true });
+
     openButton.addEventListener("click", () => {
+      lastHeroScroll = 0;
+      heroPanel.classList.remove("scroll-revealed");
+      heroPanel.setAttribute("aria-hidden", "true");
       if (musicEnabled) playMusic();
       gate.classList.add("opened");
       particles.classList.add("opening-bloom");
