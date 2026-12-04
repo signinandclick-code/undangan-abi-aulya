@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Link Tamu WhatsApp — Abi &amp; Aulya</title>
+  <style>
+    :root {
+      --deep: #242919;
+      --olive: #49502d;
+      --cream: #f9f5ea;
+      --linen: #efe9d6;
+      --gold: #d9c79c;
+      --line: #d4cab0;
+      --wa: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--cream); color: var(--deep); padding: 24px 16px 48px; line-height: 1.5; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, var(--deep), var(--olive));
+      color: var(--cream);
+      padding: 24px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      border: 1px solid var(--gold);
+    }
+    .hero h1 { font-family: Georgia, serif; font-size: 26px; }
+    .hero a { background: var(--cream); color: var(--deep); padding: 9px 16px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #fffdf6; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .card h2 { font-size: 16px; margin-bottom: 14px; color: var(--olive); }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+    input, select, textarea { width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 13.5px; }
+    .btn { padding: 9px 14px; border-radius: 8px; border: 0; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-primary { width: 100%; background: var(--deep); color: var(--cream); }
+    .btn-wa { background: var(--wa); color: #05381b; text-decoration: none; display: inline-block; }
+    .btn-copy { background: var(--linen); color: var(--deep); }
+    .preview { background: #efeae2; border-radius: 10px; padding: 12px; font-size: 12.5px; white-space: pre-wrap; margin-top: 10px; border: 1px solid #d5cdc4; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; color: var(--olive); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Generator Link Tamu — Abi &amp; Aulya</h1>
+      <p>Otomatis membuat tautan <code>?to=Nama+Tamu</code> + pesan pengantar WhatsApp.</p>
+    </div>
+    <a href="./index.html?to=Nama+Tamu">Buka Undangan</a>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Pengaturan &amp; Tambah Tamu</h2>
+      <label>URL Undangan<input id="base-url" type="text"></label>
+      <label>Nama Tamu<input id="guest-name" type="text" placeholder="Contoh: Bpk. Andi & Ibu Sinta"></label>
+      <label>No. WhatsApp (opsional)<input id="guest-phone" type="tel" placeholder="081234567890"></label>
+      <button type="button" id="btn-add" class="btn btn-primary">+ Tambah Tamu</button>
+      <div id="msg-preview" class="preview"></div>
+    </div>
+    <div class="card">
+      <h2>Daftar Link Tamu</h2>
+      <table>
+        <thead><tr><th>Nama Tamu</th><th>Tautan</th><th>Aksi</th></tr></thead>
+        <tbody id="guest-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+const defaultBase = location.href.replace(/generator-wa\.html.*$/, "");
+const baseInput = document.getElementById("base-url");
+baseInput.value = defaultBase;
+const rows = document.getElementById("guest-rows");
+const preview = document.getElementById("msg-preview");
+const guests = JSON.parse(localStorage.getItem("abi_aulya_guest_links_v1") || "[]");
+
+function guestLink(name) {
+  const sep = baseInput.value.includes("?") ? "&" : "?";
+  return `${baseInput.value.replace(/\/+$/, "/")}${sep}to=${encodeURIComponent(name)}`;
+}
+function buildMessage(name) {
+  return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth. ${name},\nDengan penuh rasa syukur kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:\n\nAbi & Aulya\n\nTautan undangan:\n${guestLink(name)}\n\nMerupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.`;
+}
+function render() {
+  localStorage.setItem("abi_aulya_guest_links_v1", JSON.stringify(guests));
+  rows.innerHTML = "";
+  guests.forEach((g, idx) => {
+    const tr = document.createElement("tr");
+    const link = guestLink(g.name);
+    const waUrl = `https://wa.me/${g.phone.replace(/[^0-9]/g, "").replace(/^0/, "62")}?text=${encodeURIComponent(buildMessage(g.name))}`;
+    tr.innerHTML = `<td><strong></strong></td><td style="word-break:break-all;font-size:12px;"></td><td style="white-space:nowrap;display:flex;gap:6px;"><button class="btn btn-copy">Salin</button><a class="btn btn-wa" target="_blank" rel="noopener">WA</a></td>`;
+    tr.children[0].querySelector("strong").textContent = g.name;
+    tr.children[1].textContent = link;
+    tr.querySelector(".btn-copy").addEventListener("click", () => navigator.clipboard.writeText(buildMessage(g.name)));
+    tr.querySelector(".btn-wa").href = waUrl;
+    rows.appendChild(tr);
+  });
+  preview.textContent = buildMessage(document.getElementById("guest-name").value.trim() || "Bapak/Ibu/Saudara/i");
+}
+document.getElementById("btn-add").addEventListener("click", () => {
+  const name = document.getElementById("guest-name").value.trim();
+  if (!name) return;
+  guests.unshift({ name, phone: document.getElementById("guest-phone").value.trim() });
+  document.getElementById("guest-name").value = "";
+  document.getElementById("guest-phone").value = "";
+  render();
+});
+document.getElementById("guest-name").addEventListener("input", render);
+baseInput.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

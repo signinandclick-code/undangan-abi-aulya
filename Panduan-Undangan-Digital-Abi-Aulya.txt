@@ -1,0 +1,105 @@
+Panduan Edit Undangan Digital Abi & Aulya
+
+1. Buka folder hasil ekstrak
+
+Buka index.html di browser untuk melihat
+undangan. Untuk mengeditnya, klik kanan file dan pilih Open With, lalu pilih
+editor teks seperti Notepad atau VS Code. Buka data-abi-aulya.js dengan cara
+yang sama. Pertahankan nama file, ekstensi, dan folder assets.
+
+Pakai Ctrl+F atau Cmd+F dan cari kata kunci di bawah. Setelah mengedit, simpan
+file dalam UTF-8, lalu muat ulang index.html di browser dan klik Buka Undangan.
+Edit satu bagian dulu supaya mudah mengecek hasilnya.
+
+2. Kalimat dan label di index.html
+
+- Sampul dan panggung desktop. Cari Undangan Pernikahan, Kepada Yth.,
+  Mohon maaf bila ada kesalahan, Buka Undangan, THE WEDDING INVITATION OF,
+  dan desktop-subtitle. Untuk judul tab browser, cari <title>.
+- Pembuka setelah sampul. Cari Walimatul Ursy dan Gulir ke bawah.
+- Salam, pembuka panjang, dan doa. Cari id="doa". Di bagian ini ada
+  Bismillahirrahmanirrahim, doa Baarakallaahu dan terjemahannya di kotak pertama,
+  serta Doa & Harapan dalam bahasa Inggris di kotak di bawahnya.
+- Judul, pengantar, dan tombol tiap bagian. Cari Menuju Hari Bahagia,
+  Kedua Mempelai, Rangkaian Acara, Tanda Kasih, Keluarga Kami,
+  Konfirmasi Kehadiran, atau Galeri Kami.
+- Label formulir, pilihan kehadiran, dan tulisan di dalam kotak. Cari
+  id="rsvp-form". Tulisan di dalam kotak ada di atribut placeholder.
+  Pilihan Sesi 1, Sesi 2, dan Prosesi Panggih ada di id="rsvp-event".
+  Jika mengganti nama sesi, perbarui tulisan yang terlihat dan value pilihan
+  acara yang dikirim ke WhatsApp. Pertahankan value kehadiran Hadir dan
+  Tidak hadir karena dipakai untuk menentukan tampilan formulir.
+- Penutup. Cari id="penutup" untuk ucapan terima kasih, salam penutup,
+  tanda tangan Abi & Aulya, dua baris nama keluarga, dan tombol Kembali
+  ke Sampul.
+- Nama besar Abi dan Aulya muncul di panggung desktop, sampul, pembuka,
+  dan penutup. Jika mengganti nama panggilan, cek semua kemunculannya
+  serta judul tab dan inisial A&A atau AA.
+
+Contoh edit kalimat HTML
+
+  <p class="closing-text">Tulis kalimat penutup di sini.</p>
+
+Ganti teks di antara > dan </p>. Pertahankan tanda < dan >, kelas,
+dan id. Untuk tanda & di HTML, pakai &amp;. Pakai <br> untuk pindah baris
+di dalam satu paragraf.
+
+3. Data pengantin dan acara di data-abi-aulya.js
+
+- weddingDate mengatur tanggal di sampul, hitung mundur, dan jam mulai di
+  Google Calendar. weddingEndDate mengatur jam selesai di kalender.
+  calendarTitle dan calendarLocation mengatur judul dan lokasi di kalender.
+- groom dan bride mengatur nama panggilan (shortName), nama lengkap
+  (fullName), panggilan putra/putri (roleLabel), orang tua (parents),
+  foto (photo), dan daftar keluarga (family).
+  Nama keluarga di penutup juga punya teks sendiri di index.html.
+- events mengatur nama acara (title), label kecil (badge), tanggal (start),
+  lokasi (venue), alamat (address), dan tautan peta (map). Untuk Ngunduh
+  Mantu, edit nama dan jam di dalam sessions. Untuk Prosesi Panggih, jamnya
+  ada di timeLabel. Kalau kota pembuka ikut berubah, cari Tangerang Selatan
+  di undangan-abi-aulya.js.
+- bni dan dana mengatur nomor (number) dan nama pemilik (name). gift
+  mengatur nama penerima (name), nomor HP (phone), dan alamat (address).
+- gallery mengatur foto (src) dan keterangan (caption). Foto pertama
+  juga tampil di pembuka. Untuk mengganti foto, taruh file di assets,
+  lalu cocokkan nama dan ekstensi pada src, termasuk huruf besar/kecil.
+- rsvpWhatsApp berisi nomor tujuan RSVP dengan kode negara, hanya digit.
+
+Contoh format tanggal dan jadwal (data contoh)
+
+  weddingDate: "2027-02-14T10:00:00+07:00",
+  { label: "Sesi 1", timeLabel: "11.00 – 14.00 WIB" },
+
+Ganti isi di dalam tanda petik. Pertahankan nama kolom, tanda petik,
+dan koma. +07:00 menunjukkan zona waktu WIB.
+
+4. Teks yang muncul saat tombol dipakai
+
+- undangan-abi-aulya.js. Cari navSections untuk judul di menu cepat.
+  Cari showToast untuk pesan singkat, countdown-status untuk pesan
+  setelah hitung mundur selesai, rsvp-note untuk catatan di formulir,
+  dan RSVP Pernikahan untuk judul pesan ke WhatsApp panitia.
+  Edit kalimat di dalam tanda petik dan pertahankan variabel seperti
+  ${value}.
+- generator-wa.html. Cari buildMessage untuk kalimat pengantar yang
+  dikirim kepada tamu. Pertahankan ${name} dan ${guestLink(name)}
+  supaya nama tamu dan tautannya terisi otomatis. Saat membuka generator,
+  isi URL Undangan dengan alamat website hasil unggahan.
+
+5. Cek sebelum membagikan
+
+Gunakan ?to=Nama+Tamu di akhir alamat undangan untuk mengecek nama di sampul
+dan RSVP. Buka halaman dari atas sampai bawah untuk mengecek tulisan, dua
+sesi dan jamnya, lokasi, foto, dan rincian tanda kasih. Coba juga tampilan
+sempit seperti layar HP.
+
+Formulir membuka pesan WhatsApp ke nomor RSVP. Tamu mengirim pesan itu dari
+WhatsApp setelah memastikan informasi kehadirannya benar.
+
+Untuk menayangkan hasil edit, unggah seluruh isi folder hasil ekstrak ke
+hosting undangan. Gunakan tautan hosting itu untuk dibagikan ke tamu.
+
+Musik "Teman Hidup" oleh Tulus memakai assets/Tulus-Teman-Hidup.mp3 dan
+diputar saat tombol Buka Undangan ditekan. Ikon musik menjeda dan melanjutkan
+pemutaran. Latar dan ornamen melati dibuat dengan ImageGen. Lisensi jenis
+huruf ada di assets/licenses.
