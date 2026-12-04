@@ -791,11 +791,11 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background: var(--cream-soft);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 20px;
+  padding: 20px 10px;
 }
 .family-card h3 { font: 600 22px/1.1 var(--serif); color: var(--olive); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.family-card ul { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink); }
-.family-card li { white-space: pre-line; }
+.family-card ul { list-style: none; display: grid; gap: 6px; font-size: clamp(10px, 3.2vw, 13px); letter-spacing: -0.02em; color: var(--ink); }
+.family-card li { white-space: nowrap; }
 
 /* ==========================================================================
    8. RSVP

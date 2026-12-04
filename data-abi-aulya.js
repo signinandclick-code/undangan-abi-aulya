@@ -22,7 +22,7 @@ window.undanganAbiAulya = {
     parents: "Bapak Sulis Suwarno (RH)\n&\nIbu Surahayu Arbiyah",
     photo: "assets/groom-dummy.webp",
     family: [
-      "Orang Tua :\nBapak Sulis Suwarno\n& Ibu Surahayu Arbiyah"
+      "Orang Tua : Bapak Sulis Suwarno & Ibu Surahayu Arbiyah"
     ]	
   },
 
@@ -35,7 +35,7 @@ window.undanganAbiAulya = {
     parents: "Bapak Musbi Rohali (RH)\n&\nIbu Nursiah",
     photo: "assets/bride-dummy.webp",
     family: [
-      "Orang Tua :\nBapak Musbi Rohali (RH)\n& Ibu Nursiah",
+      "Orang Tua : Bapak Musbi Rohali (RH) & Ibu Nursiah",
     ]
   },
 
