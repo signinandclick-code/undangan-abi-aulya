@@ -39,7 +39,7 @@ window.undanganAbiAulya = {
     ]
   },
 
-  // 3. Rangkaian Acara (Ngunduh Mantu Sesi 1 dan Sesi 2, lalu Akad Nikah)
+  // 3. Rangkaian Acara (Prosesi Panggih, Resepsi Ngunduh Mantu, lalu Akad)
   events: [
     {
       key: "panggih",
@@ -63,6 +63,16 @@ window.undanganAbiAulya = {
       venue: "Komplek Sarua Permai",
       address: "Jl. Lempar Cakram Blok C9 No.1, Kel.Benda Baru, Kec. Pamulang, Kota Tangerang Selatan, Banten",
       map: "https://maps.app.goo.gl/jYf8X1Sz9UaGFCJE9?g_st=ic"
+    },
+    {
+      key: "akad",
+      featured: false,
+      title: "Akad",
+      start: "2026-05-30T09:00:00+07:00",
+      timeLabel: "09.00 – 15.00 WIB",
+      venue: "NSO Hotel & GSG",
+      address: "Kota Metro, Lampung",
+      map: "https://www.google.com/maps/search/?api=1&query=NSO%20Hotel%20%26%20GSG%2C%20Kota%20Metro%2C%20Lampung"
     }
   ],
 
