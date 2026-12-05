@@ -17,12 +17,12 @@ window.undanganAbiAulya = {
   groom: {
     shortName: "Abi",
     initial: "A",
-    fullName: "Abimanyu Mahardhika, ST",
+    fullName: "Abimanyu Mahardhika, S.T.",
     roleLabel: "Putra dari",
     parents: "Bapak Sulis Suwarno (RH)\n&\nIbu Surahayu Arbiyah",
     photo: "assets/groom-dummy.webp",
     family: [
-      "Orang Tua : Bapak Sulis Suwarno & Ibu Surahayu Arbiyah"
+      "Orang Tua : Bapak Sulis Suwarno (RH) & Ibu Surahayu Arbiyah"
     ]	
   },
 
@@ -30,7 +30,7 @@ window.undanganAbiAulya = {
   bride: {
     shortName: "Aulya",
     initial: "A",
-    fullName: "Aulya Syafina Palwa, S.Pd",
+    fullName: "Aulya Syafina Palwa, S.Pd.",
     roleLabel: "Putri dari",
     parents: "Bapak Musbi Rohali (RH)\n&\nIbu Nursiah",
     photo: "assets/bride-dummy.webp",

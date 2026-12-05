@@ -347,6 +347,9 @@
     const heroSection = $("opening");
     const heroPanel = heroSection.querySelector(".hero-arch-wrap");
     let lastHeroScroll = 0;
+    let heroPhotoReady = false;
+    let heroScrollIntent = false;
+    let heroPhotoTimer;
     const particles = $("floating-particles-layer");
     const musicFab = $("music-fab");
     const musicPlayer = $("music-player");
@@ -354,7 +357,11 @@
     const autoFab = $("autoscroll-fab");
     const drawer = $("nav-drawer");
 
+    gate.querySelectorAll("[data-anim]").forEach((el, index) => {
+      el.style.setProperty("--d", `${180 + index * 280}ms`);
+    });
     setTimeout(() => {
+      gate.classList.add("cover-ready");
       gate.querySelectorAll("[data-anim]").forEach((el) => el.classList.add("in-view"));
     }, 60);
 
@@ -426,59 +433,131 @@
     });
 
     function initScrollReveal() {
+      scroller.querySelectorAll(".page-gold").forEach((el) => {
+        el.dataset.anim = "ornament";
+      });
+      document.querySelectorAll(".ornament-gold, .adat-ornament, .prayer-sprig, .closing-rosette").forEach((el, index) => {
+        el.style.setProperty("--drift-offset", `${-(index * 1.7) % 13}s`);
+        el.style.setProperty("--drift-duration", `${12 + index % 5 * 2}s`);
+      });
+      scroller.querySelectorAll("[data-anim]:not(.page-gold)").forEach((el) => {
+        let children = [];
+        if (el.matches(".section-header, .event-card, .family-card, .closing-card")) {
+          children = Array.from(el.children);
+        } else if (el.matches(".couple-card")) {
+          children = [el.querySelector(".couple-arch-frame"), ...el.querySelectorAll(":scope > p, :scope > h3"), el.querySelector(".couple-gold")];
+        } else if (el.matches(".prayer-card")) {
+          children = [...el.querySelectorAll(".bismillah, .verse-box > p, .hope-ornament, .prayer-lead"), ...el.querySelectorAll(".prayer-sprig, .prayer-gold")];
+        } else if (el.matches(".rsvp-card, .wishes-card")) {
+          children = Array.from(el.children);
+        }
+        children.filter(Boolean).forEach((child, index) => {
+          child.style.setProperty("--entry-opacity", getComputedStyle(child).opacity);
+          child.style.setProperty("--entry-delay", `${100 + index * 220}ms`);
+          child.classList.add("motion-child");
+        });
+      });
+      [".hero-eyebrow", ".hero-names", ".hero-ornament-line", ".hero-date", ".hero-venue-short", ".hero-wax-seal", ".hero-medallion-wrap"].forEach((selector, index) => {
+        const el = heroPanel.querySelector(selector);
+        el.dataset.heroStep = "";
+        el.style.setProperty("--hero-delay", `${120 + index * 220}ms`);
+      });
       const targets = scroller.querySelectorAll(".inv-section, [data-anim]");
       if (!("IntersectionObserver" in window)) {
         targets.forEach((el) => el.classList.add("in-view"));
-        return;
+        return () => {};
       }
-      const prayerThreshold = 0.12;
+      const visible = new Set();
+      const pending = new Set();
+      let revealTimer;
+      let revealing = false;
+      async function revealNext() {
+        revealing = true;
+        const next = Array.from(pending).find((el) => visible.has(el));
+        if (!next || scroller.inert) {
+          revealing = false;
+          return;
+        }
+        pending.delete(next);
+        await Promise.all(Array.from(next.querySelectorAll("img")).map((img) => img.decode().catch(() => {})));
+        if (visible.has(next) && !scroller.inert) next.classList.add("in-view");
+        revealTimer = setTimeout(revealNext, reducedMotion.matches ? 0 : 560);
+      }
       const observer = new IntersectionObserver((entries) => {
+        entries.sort((a, b) => a.target === b.target ? 0 : a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
         entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
           if (target.matches(".inv-section")) {
-            target.classList.toggle("in-view", isIntersecting);
-          } else if (isIntersecting) {
-            if (target.matches(".prayer-card") && intersectionRatio < prayerThreshold) return;
-            observer.unobserve(target);
-            const image = target.querySelector("img");
-            if (image && !image.complete) {
-              image.decode().catch(() => {}).then(() => target.classList.add("in-view"));
-            } else {
-              target.classList.add("in-view");
-            }
+            target.classList.toggle("in-view", isIntersecting && !scroller.inert);
+          } else if (isIntersecting && intersectionRatio >= 0.08) {
+            visible.add(target);
+            if (!target.classList.contains("in-view")) pending.add(target);
+          } else if (!isIntersecting) {
+            visible.delete(target);
+            pending.delete(target);
           }
         });
-      }, { root: scroller, threshold: [0, prayerThreshold] });
-      targets.forEach((el) => observer.observe(el));
+        if (!revealing && pending.size) revealNext();
+      }, { root: scroller, rootMargin: "0px 0px -6% 0px", threshold: [0, 0.08] });
+      const resetObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) target.classList.remove("in-view");
+        });
+      }, { root: scroller, rootMargin: "80px 0px", threshold: 0 });
+      return () => {
+        clearTimeout(revealTimer);
+        revealing = false;
+        targets.forEach((el) => {
+          observer.observe(el);
+          if (el.matches("[data-anim]")) resetObserver.observe(el);
+        });
+        if (pending.size) revealNext();
+      };
     }
 
-    initScrollReveal();
+    const startScrollReveal = initScrollReveal();
+
+    function syncHeroPanel() {
+      const visible = heroPhotoReady && heroScrollIntent;
+      heroPanel.classList.toggle("scroll-revealed", visible);
+      heroPanel.setAttribute("aria-hidden", String(!visible));
+    }
 
     scroller.addEventListener("scroll", () => {
       const top = scroller.scrollTop;
       const delta = top - lastHeroScroll;
       if (Math.abs(delta) < 4 && top > 4) return;
-      const visible = top > 8 && top < heroSection.offsetHeight && delta > 0;
-      heroPanel.classList.toggle("scroll-revealed", visible);
-      heroPanel.setAttribute("aria-hidden", String(!visible));
+      heroScrollIntent = top > 8 && top < heroSection.offsetHeight && delta > 0;
+      syncHeroPanel();
       lastHeroScroll = top;
     }, { passive: true });
 
     openButton.addEventListener("click", () => {
       lastHeroScroll = 0;
-      heroPanel.classList.remove("scroll-revealed");
-      heroPanel.setAttribute("aria-hidden", "true");
+      heroPhotoReady = false;
+      heroScrollIntent = false;
+      clearTimeout(heroPhotoTimer);
+      syncHeroPanel();
       if (musicEnabled) playMusic();
       gate.classList.add("opened");
       particles.classList.add("opening-bloom");
       scroller.classList.add("unlocked");
       scroller.inert = false;
       gate.inert = true;
+      startScrollReveal();
+      heroPhotoTimer = setTimeout(() => {
+        heroPhotoReady = true;
+        syncHeroPanel();
+      }, reducedMotion.matches ? 0 : 2000);
       [musicFab, menuFab, autoFab].forEach((b) => b.classList.add("visible"));
       musicFab.disabled = false;
       $("opening").focus({ preventScroll: true });
     });
 
     $("btn-back-top").addEventListener("click", () => {
+      clearTimeout(heroPhotoTimer);
+      heroPhotoReady = false;
+      heroScrollIntent = false;
+      syncHeroPanel();
       cancelAnimationFrame(navigationFrame);
       scroller.scrollTop = 0;
       musicPlayer.pause();
