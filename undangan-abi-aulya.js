@@ -445,7 +445,7 @@
         if (el.matches(".section-header, .event-card, .family-card, .closing-card")) {
           children = Array.from(el.children);
         } else if (el.matches(".couple-card")) {
-          children = [el.querySelector(".couple-arch-frame"), ...el.querySelectorAll(":scope > p, :scope > h3"), el.querySelector(".couple-gold")];
+          children = [el.querySelector(".couple-gold"), el.querySelector(".couple-arch-frame"), ...el.querySelectorAll(":scope > p, :scope > h3")];
         } else if (el.matches(".prayer-card")) {
           children = [...el.querySelectorAll(".bismillah, .verse-box > p, .hope-ornament, .prayer-lead"), ...el.querySelectorAll(".prayer-sprig, .prayer-gold")];
         } else if (el.matches(".rsvp-card, .wishes-card")) {
@@ -453,7 +453,10 @@
         }
         children.filter(Boolean).forEach((child, index) => {
           child.style.setProperty("--entry-opacity", getComputedStyle(child).opacity);
-          child.style.setProperty("--entry-delay", `${100 + index * 220}ms`);
+          const delay = el.matches(".couple-card")
+            ? (index === 0 ? 0 : 200 + (index - 1) * 120)
+            : 100 + index * 220;
+          child.style.setProperty("--entry-delay", `${delay}ms`);
           child.classList.add("motion-child");
         });
       });

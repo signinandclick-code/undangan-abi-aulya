@@ -23,11 +23,11 @@
 #tanggal .adat-ornament{width:96px;height:96px}
 #acara .adat-ornament{width:70px;height:110px}
 #galeri .adat-ornament{width:86px;height:86px}
-.couple-card{border-radius:155px 155px 17px 17px;padding-top:100px}
+.couple-card{border-radius:155px 155px 17px 17px;padding-top:100px;--entry-duration:.75s}
 .couple-gold{top:12px;left:50%;transform:translateX(-50%);width:min(92%,300px);height:auto;opacity:.71;z-index:-1}
-.couple-card::before,.couple-card::after{top:48%;--branch-width:105px;animation:botanical-tide 17s ease-in-out infinite paused;opacity:0;transition:opacity 1.2s ease 1.1s}
+.couple-card::before,.couple-card::after{top:48%;--branch-width:105px;animation:botanical-tide 17s ease-in-out infinite paused;opacity:0;transition:opacity .9s ease .65s}
 .couple-card::before{right:-42px}
-.couple-card::after{left:-42px;animation-duration:21s;animation-delay:-8s;transition-delay:1.6s}
+.couple-card::after{left:-42px;animation-duration:21s;animation-delay:-8s;transition-delay:.85s}
 .couple-card.in-view::before,.couple-card.in-view::after{opacity:.88}
 .hero-rosette{width:23px;height:23px;object-fit:contain;display:block}
 .hero-arch-card{position:relative;isolation:isolate;overflow:visible}
@@ -47,12 +47,13 @@
 .hope-card>.prayer-gold{left:-122px;right:auto}
 
 .invitation-scroll [data-anim]{transition-delay:0s;transition-duration:1.2s}
+.invitation-scroll .couple-card[data-anim]{transition-duration:.9s}
 .invitation-scroll [data-anim="left"]{transform:translateX(-20px)}
 .invitation-scroll [data-anim="right"]{transform:translateX(20px)}
 .invitation-scroll [data-anim="ornament"]{transform:translateY(12px)}
 .invitation-scroll [data-anim].in-view,.invitation-scroll [data-anim]:focus-within{transform:none}
 [data-anim] .motion-child{opacity:0;translate:0 12px;transition:opacity .35s ease,translate .35s ease}
-[data-anim].in-view .motion-child,[data-anim]:focus-within .motion-child{opacity:var(--entry-opacity,1);translate:0 0;transition:opacity 1.05s var(--reveal-ease) var(--entry-delay,0s),translate 1.05s var(--reveal-ease) var(--entry-delay,0s)}
+[data-anim].in-view .motion-child,[data-anim]:focus-within .motion-child{opacity:var(--entry-opacity,1);translate:0 0;transition:opacity var(--entry-duration,1.05s) var(--reveal-ease) var(--entry-delay,0s),translate var(--entry-duration,1.05s) var(--reveal-ease) var(--entry-delay,0s)}
 .inv-section.in-view [data-anim].in-view .ornament-gold,.inv-section.in-view>.page-gold.in-view,.inv-section.in-view [data-anim].in-view .closing-rosette{animation-play-state:running}
 .inv-section:not(.in-view) .ornament-gold,.inv-section:not(.in-view) .adat-ornament,.inv-section:not(.in-view) .prayer-sprig,.inv-section:not(.in-view) .closing-rosette{animation-play-state:paused}
 .hero-arch-wrap [data-hero-step]{opacity:0;translate:0 10px;transition:opacity .3s ease,translate .3s ease}
