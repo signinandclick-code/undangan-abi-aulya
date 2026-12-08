@@ -37,12 +37,16 @@
     return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;
   }
 
-  // 1. Nama Tamu dari ?to=Nama+Tamu
+  // 1. Nama Tamu dari ?to=Nama-Tamu (mendukung slug bersih dari tamu-abi-aulya.js maupun teks bebas)
   const params = new URLSearchParams(window.location.search);
-  const rawGuest = (params.get("to") || params.get("u") || "").trim().slice(0, 80);
+  const rawGuest = (params.get("to") || params.get("u") || "").trim().slice(0, 120);
   if (rawGuest) {
-    $("guest-name").textContent = rawGuest;
-    $("rsvp-name").value = rawGuest;
+    const guestMap = window.tamuAbiAulya || {};
+    const displayGuest =
+      guestMap[rawGuest.toLowerCase()] ||
+      (rawGuest.includes(" ") ? rawGuest : rawGuest.replace(/-/g, " "));
+    $("guest-name").textContent = displayGuest;
+    $("rsvp-name").value = displayGuest;
   }
 
   // 2. Partikel Kelopak Melati & Embun Emas

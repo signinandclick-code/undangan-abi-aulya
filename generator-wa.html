@@ -47,13 +47,14 @@
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
     th { font-size: 11px; text-transform: uppercase; color: var(--olive); }
   </style>
+  <script src="tamu-abi-aulya.js?v=slug-tamu-20261208"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
     <div>
       <h1>Generator Link Tamu — Abi &amp; Aulya</h1>
-      <p>Otomatis membuat tautan <code>?to=Nama+Tamu</code> + pesan pengantar WhatsApp.</p>
+      <p>Otomatis membuat tautan bersih <code>?to=Nama-Tamu</code> + pesan pengantar WhatsApp (tanpa wajib nomor HP).</p>
     </div>
     <a href="./index.html?to=Nama+Tamu">Buka Undangan</a>
   </div>
@@ -83,12 +84,18 @@ const rows = document.getElementById("guest-rows");
 const preview = document.getElementById("msg-preview");
 const guests = JSON.parse(localStorage.getItem("abi_aulya_guest_links_v1") || "[]");
 
+function toCleanSlug(name) {
+  const map = window.tamuAbiAulya || {};
+  const exact = Object.entries(map).find(([, full]) => full.toLowerCase() === name.toLowerCase());
+  if (exact) return exact[0].split("-").map((w) => (w === "dan" ? w : w.charAt(0).toUpperCase() + w.slice(1))).join("-");
+  return name.replace(/\s*&\s*/g, " dan ").replace(/['’]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "Tamu-Undangan";
+}
 function guestLink(name) {
   const sep = baseInput.value.includes("?") ? "&" : "?";
-  return `${baseInput.value.replace(/\/+$/, "/")}${sep}to=${encodeURIComponent(name)}`;
+  return `${baseInput.value.replace(/\/+$/, "/")}${sep}to=${toCleanSlug(name)}`;
 }
 function buildMessage(name) {
-  return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth. ${name},\nDengan penuh rasa syukur kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan kami:\n\nAbi & Aulya\n\nTautan undangan:\n${guestLink(name)}\n\nMerupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.`;
+  return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth.\n*${name}*\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara Resepsi Ngunduh Mantu kami:\n\n*Abi & Aulya*\n(Abimanyu Mahardhika, S.T. & Aulya Syafina Palwa, S.Pd.)\n\nHari/Tanggal: Minggu, 27 Desember 2026\nLokasi: Komplek Sarua Permai, Pamulang, Tangerang Selatan\n\nTautan undangan:\n${guestLink(name)}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.\n\nWassalamu'alaikum Warahmatullahi Wabarakatuh.\nHormat kami,\n*Abi & Aulya beserta Keluarga*`;
 }
 function render() {
   localStorage.setItem("abi_aulya_guest_links_v1", JSON.stringify(guests));
@@ -96,7 +103,9 @@ function render() {
   guests.forEach((g, idx) => {
     const tr = document.createElement("tr");
     const link = guestLink(g.name);
-    const waUrl = `https://wa.me/${g.phone.replace(/[^0-9]/g, "").replace(/^0/, "62")}?text=${encodeURIComponent(buildMessage(g.name))}`;
+    const digits = (g.phone || "").replace(/[^0-9]/g, "").replace(/^0/, "62");
+    const enc = encodeURIComponent(buildMessage(g.name));
+    const waUrl = digits ? `https://wa.me/${digits}?text=${enc}` : `https://api.whatsapp.com/send?text=${enc}`;
     tr.innerHTML = `<td><strong></strong></td><td style="word-break:break-all;font-size:12px;"></td><td style="white-space:nowrap;display:flex;gap:6px;"><button class="btn btn-copy">Salin</button><a class="btn btn-wa" target="_blank" rel="noopener">WA</a></td>`;
     tr.children[0].querySelector("strong").textContent = g.name;
     tr.children[1].textContent = link;
